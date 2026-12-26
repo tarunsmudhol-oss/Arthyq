@@ -48,7 +48,7 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Top Nav */
+    /* Sticky Top Nav (Desktop) */
     .nav-wrap {
       position: sticky;
       top: 14px;
@@ -84,9 +84,14 @@
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: linear-gradient(145deg, #252522, #0d0d0b);
-      display: grid;
-      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .nav-links {
       display: flex;
@@ -129,7 +134,6 @@
       scroll-margin-top: 86px;
     }
 
-    /* Subtle Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -226,14 +230,9 @@
       font-weight: 600;
     }
 
-    /* Section Headings */
     .sec-head {
       max-width: 680px;
       margin-bottom: 28px;
-    }
-    .sec-head.center {
-      text-align: center;
-      margin: 0 auto 30px;
     }
     .sec-head h2 {
       font-size: clamp(26px, 3.2vw, 38px);
@@ -248,7 +247,6 @@
       line-height: 1.6;
     }
 
-    /* Stats */
     .stats-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -264,7 +262,6 @@
     .stat-box strong { display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
     .stat-box span { font-size: 12.5px; color: var(--text-2); font-weight: 500; }
 
-    /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card {
@@ -287,7 +284,6 @@
     .card p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
     .card ul { margin: 10px 0 0 18px; font-size: 13px; color: var(--text-2); line-height: 1.75; }
 
-    /* Lifestyle Banner */
     .lifestyle-banner {
       border-radius: var(--r-xl);
       overflow: hidden;
@@ -304,7 +300,6 @@
       object-fit: cover;
     }
 
-    /* Use-Case Cards with neutral visual index */
     .use-card {
       background: var(--card);
       border-radius: var(--r-lg);
@@ -323,7 +318,6 @@
     .use-card h3 { font-size: 16.5px; font-weight: 700; }
     .use-card p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
 
-    /* Annotated Shot Panels */
     .shot-panel {
       background: var(--card);
       border-radius: var(--r-xl);
@@ -352,7 +346,6 @@
     .shot-footer h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
     .shot-footer p { font-size: 13.5px; color: var(--text-2); max-width: 720px; }
 
-    /* Steps + Live Scan Ring */
     .step-item {
       display: flex;
       gap: 14px;
@@ -413,7 +406,6 @@
       cursor: pointer;
     }
 
-    /* Dark Security Band */
     .dark-band {
       background: linear-gradient(155deg, #21211e 0%, #111110 100%);
       color: #fff;
@@ -432,7 +424,6 @@
     .dark-card p, .dark-card li { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; }
     .dark-card ul { margin: 8px 0 0 18px; }
 
-    /* Callouts */
     .callout {
       padding: 16px 20px;
       border-radius: var(--r-md);
@@ -444,7 +435,6 @@
     .callout.warn { background: var(--coral-soft); border-color: rgba(179,57,47,0.22); color: #71211a; }
     .callout.ok { background: var(--emerald-soft); border-color: rgba(25,128,71,0.22); color: #124d2b; }
 
-    /* Checklist */
     .check-row {
       display: flex;
       align-items: center;
@@ -473,7 +463,6 @@
     .c-title { font-size: 13.5px; font-weight: 700; }
     .c-sub { font-size: 12.2px; color: var(--text-2); }
 
-    /* FAQ */
     .faq-item {
       background: var(--card);
       border-radius: var(--r-md);
@@ -503,7 +492,6 @@
     .faq-item.open .faq-body { max-height: 200px; }
     .faq-text { padding: 0 20px 18px; font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
 
-    /* Format Tester */
     .pw-input {
       width: 100%;
       padding: 12px 14px;
@@ -527,7 +515,6 @@
     }
     footer .f-brand { font-size: 18px; font-weight: 800; letter-spacing: 0.12em; color: var(--text); margin-bottom: 6px; }
 
-    /* Lightbox */
     .lightbox {
       display: none;
       position: fixed;
@@ -556,30 +543,40 @@
       cursor: pointer;
     }
 
-    /* Mobile Bottom Nav */
+    /* Transparent Top Nav Bar (Mobile only) */
     .mobile-dock {
       display: none;
       position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(24,24,22,0.95);
-      backdrop-filter: blur(12px);
-      border-radius: var(--r-pill);
-      padding: 6px;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 120;
+      align-items: center;
+      justify-content: space-around;
+      background: rgba(246, 244, 238, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(24, 24, 22, 0.06);
+      padding: 12px 6px;
     }
     .mobile-dock a {
-      flex: 1;
       text-decoration: none;
-      color: rgba(255,255,255,0.75);
-      font-size: 11px;
+      color: rgba(24, 24, 22, 0.48);
+      font-size: 12px;
       font-weight: 600;
       text-align: center;
-      padding: 10px 4px;
-      border-radius: var(--r-pill);
+      padding: 4px 6px;
+      background: transparent;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
     }
-    .mobile-dock a.active { background: var(--gold); color: var(--dark); font-weight: 700; }
+    .mobile-dock a.active {
+      color: #b58610;
+      font-weight: 800;
+      background: transparent;
+      text-shadow:
+        0 0 10px rgba(244, 200, 66, 0.78),
+        0 0 22px rgba(244, 200, 66, 0.45);
+    }
 
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; gap: 28px; }
@@ -587,8 +584,9 @@
       .stats-4 { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
-      body { padding-top: 62px; padding-bottom: 20px; }
+      body { padding-top: 52px; padding-bottom: 24px; }
       .nav-wrap { display: none; }
+      .mobile-dock { display: flex; }
       .container { padding: 0 14px; }
       .hero { padding: 14px 0 22px; gap: 20px; text-align: left; }
       .hero-img-card { order: -1; border-radius: 22px; }
@@ -608,28 +606,18 @@
       .shot-footer .btn { width: 100%; justify-content: center; }
       .dark-band { padding: 26px 16px; border-radius: 22px; }
       .dark-card { padding: 18px; border-radius: 16px; }
-      section { padding: 32px 0; scroll-margin-top: 72px; }
-      .mobile-dock {
-        display: flex;
-        top: 10px;
-        bottom: auto;
-        left: 10px;
-        right: 10px;
-        padding: 5px;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      }
-      .mobile-dock a { font-size: 10.5px; padding: 9px 2px; }
+      section { padding: 32px 0; scroll-margin-top: 64px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Navigation -->
+  <!-- Desktop Sticky Navigation -->
   <div class="nav-wrap">
     <nav class="navbar">
       <a class="brand" href="#top">
-        <span class="brand-icon" aria-hidden="true" style="overflow:hidden; background:none;">
-          <img src="images/arthyq-logo.png" alt="Arthyq logo" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        <span class="brand-icon" aria-hidden="true">
+          <img src="images/arthyq-logo.png" alt="Arthyq logo" />
         </span>
         <span>ARTHYQ</span>
       </a>
@@ -645,6 +633,15 @@
       <a class="nav-cta" href="#gmail-guide">Setup Guide</a>
     </nav>
   </div>
+
+  <!-- Mobile Transparent Top Navigation -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#use-cases" class="active">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#flow">Flow</a>
+    <a href="#gmail-guide">Gmail</a>
+    <a href="#security">Security</a>
+  </nav>
 
   <!-- Hero -->
   <div class="container" id="top">
@@ -667,7 +664,7 @@
       </div>
 
       <div class="hero-img-card" onclick="openLightbox('images/hero.png')">
-        <img src="images/hero.png" alt="Arthyq dark-mode Android app showing ₹11,782 net balance and budget ring" />
+        <img src="images/hero.png" alt="Arthyq dark-mode Android app showing demo ledger entries" />
         <span class="zoom-pill">Click to enlarge</span>
       </div>
     </section>
@@ -680,7 +677,7 @@
     </div>
   </div>
 
-  <!-- Use Cases (Replaces Fake Reviews) -->
+  <!-- Use Cases -->
   <div class="container">
     <section id="use-cases" class="reveal">
       <div class="sec-head">
@@ -696,7 +693,7 @@
         <div class="use-card">
           <span class="use-num">01 · SHARED BILLS</span>
           <h3>Cab, bus, and dinner splits</h3>
-          <p>When a payment is detected, pick Split and enter each friend's name. Arthyq requires names for every share so nothing ends up unlabelled in your ledger.</p>
+          <p>When a payment is detected, pick Split and enter each friend's name. Arthyq requires names for every share and lets you tap + for groups larger than 6.</p>
         </div>
 
         <div class="use-card">
@@ -723,8 +720,8 @@
       <div class="grid-3">
         <div class="card">
           <span class="card-kicker">Ledger</span>
-          <h3>Gave and Took</h3>
-          <p>Net balance at the top, overdue tags, live search, privacy hide/show toggle, and long-press on any person to rename, view history, or delete.</p>
+          <h3>Gave, Took, and Return</h3>
+          <p>Net balance at the top, overdue tags only when money is still owed, live search, privacy hide/show toggle, and long-press to rename, view history, or delete.</p>
         </div>
         <div class="card">
           <span class="card-kicker">Spend</span>
@@ -763,13 +760,13 @@
 
       <div class="shot-panel">
         <div class="shot-img" onclick="openLightbox('images/guide-popup.png')">
-          <img src="images/guide-popup.png" alt="Payment Detected ₹250 popup and Split Bill popup showing You ₹125 and Rohan ₹125" />
+          <img src="images/guide-popup.png" alt="Payment Detected and Split Bill popup visuals" />
           <span class="zoom-pill">Click to enlarge</span>
         </div>
         <div class="shot-footer">
           <div>
             <h3>Payment Detected and Split Bill popups</h3>
-            <p>Choose Spend, Gave, Took, or Split in one tap right after paying.</p>
+            <p>Choose Spend, Gave, Took, Return, or Split (Cab, Bus, Dinner) in one tap right after paying.</p>
           </div>
         </div>
       </div>
@@ -947,8 +944,8 @@
           <div class="faq-body"><p class="faq-text">Open <strong>Google Account → Security → App passwords</strong> and delete the entry named <strong>Arthyq</strong>. Access stops immediately.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)"><span>Can I reopen the in-app guide later?</span><span class="faq-chev">v</span></button>
-          <div class="faq-body"><p class="faq-text">Yes. Open <strong>Settings</strong> in Arthyq and tap <strong>View App Guide</strong> above the version footer.</p></div>
+          <button class="faq-btn" onclick="toggleFaq(this)"><span>Can I reopen this guide from the app?</span><span class="faq-chev">v</span></button>
+          <div class="faq-body"><p class="faq-text">Yes. Open <strong>Settings</strong> in Arthyq and tap <strong>View App Guide</strong> above the version footer to open this website directly.</p></div>
         </div>
       </div>
     </section>
@@ -964,15 +961,6 @@
     <button class="lb-close" onclick="closeLightbox()" aria-label="Close">×</button>
     <img id="lb-img" src="" alt="Enlarged guide image" />
   </div>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-dock" aria-label="Mobile navigation">
-    <a href="#use-cases" class="active">Overview</a>
-    <a href="#features">Features</a>
-    <a href="#flow">Flow</a>
-    <a href="#gmail-guide">Gmail</a>
-    <a href="#security">Security</a>
-  </nav>
 
   <script>
     function openLightbox(src) {
